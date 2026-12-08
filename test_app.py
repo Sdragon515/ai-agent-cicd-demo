@@ -21,3 +21,12 @@ def test_analyze_text_valid():
 def test_analyze_text_empty():
     response = client.post("/analyze", json={"text": "   "})
     assert response.status_code == 400
+
+
+def test_extract_keywords():
+    response = client.post(
+        "/keywords",
+        json={"text": "Python agent automates testing and Python pipeline automates deployment"},
+    )
+    assert response.status_code == 200
+    assert "python" in response.json()["top_keywords"]
