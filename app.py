@@ -1,3 +1,4 @@
+from collections import Counter
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -24,3 +25,13 @@ def analyze_text(payload: TextInput):
         "char_count": len(cleaned),
         "preview": cleaned[:50],
     }
+
+
+@app.post("/keywords")
+def extract_keywords(payload: TextInput):
+    cleaned = payload.text.strip().lower()
+    if not cleaned:
+        raise HTTPException(status_code=400, detail="Text input cannot be empty")
+    words = [w.strip(".,!?") for w in cleaned.split() if len(w.strip(".,!?")) > 3]
+    top_words = [word for word, _ in Counter(words).most_common(3)]
+    return {"top_keywords": top_words}
