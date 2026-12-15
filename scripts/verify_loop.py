@@ -7,7 +7,7 @@ MAX_LOG_CHARS = 3000
 
 
 def run_cmd(cmd: list[str]) -> tuple[int, str]:
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
     combined = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
     if len(combined) > MAX_LOG_CHARS:
         combined = combined[-MAX_LOG_CHARS:]
